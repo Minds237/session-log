@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session Log — Miraculous Minds</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Lora:wght@600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #2C3350;
+    --ocean: #475FAB;
+    --poppy: #F37552;
+    --sky: #BFE3EE;
+    --sunray: #F4DF83;
+    --lavender: #DAC2E0;
+    --light-bg: #F7F8FC;
+    --border: #e2e5ef;
+    --text: #2C3350;
+    --muted: #6b7490;
+    --subtle: #9aa0b8;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light-bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--ocean);
+  }
+
+  .logo-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--ocean);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .logo-mark svg { width: 28px; height: 28px; }
+
+  .header-text h1 {
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+
+  .header-text p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  .header-badge {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ocean);
+    background: #eef1f9;
+    border: 1px solid #d0d8f0;
+    border-radius: 20px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+
+  /* Cards */
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-title::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 14px;
+    border-radius: 2px;
+    background: var(--ocean);
+  }
+
+  /* Field rows */
+  .field-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    margin-bottom: 0.75rem;
+  }
+
+  .field-row:last-child { margin-bottom: 0; }
+
+  .field-row label {
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 8px;
+  }
+
+  input[type="text"], textarea {
+    width: 100%;
+    background: var(--light-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 13px;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    resize: vertical;
+    transition: border-color 0.15s;
+  }
+
+  input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--ocean);
+    background: #fff;
+  }
+
+  textarea { min-height: 68px; line-height: 1.5; }
+  #nextSteps, #resources { min-height: 140px; }
+
+  /* Two-column info grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .info-grid .field-row {
+    grid-template-columns: 80px 1fr;
+    margin-bottom: 0;
+  }
+
+  /* Star rating */
+  .rating-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-top: 4px;
+  }
+
+  .star-group { display: flex; gap: 5px; }
+
+  .star-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--light-bg);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.12s;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .star-btn.active {
+    background: var(--ocean);
+    color: #fff;
+    border-color: var(--ocean);
+  }
+
+  .rating-desc {
+    font-size: 12px;
+    color: var(--muted);
+    min-width: 130px;
+  }
+
+  .ratings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .rating-block label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  /* Subject table */
+  .subj-table { width: 100%; border-collapse: collapse; }
+
+  .subj-table th {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+    padding: 6px 8px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .subj-table td {
+    padding: 7px 6px;
+    vertical-align: middle;
+    border-bottom: 1px solid #f0f2f8;
+  }
+
+  .subj-table tr:last-child td { border-bottom: none; }
+
+  .subj-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid transparent;
+    font-size: 13px;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    padding: 2px 2px 4px;
+    transition: border-color 0.12s;
+  }
+
+  .subj-input:focus { outline: none; border-bottom-color: var(--ocean); }
+
+  .likert-cell { display: flex; gap: 4px; align-items: center; }
+
+  .lbtn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--light-bg);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.1s;
+    font-family: 'Poppins', sans-serif;
+    flex-shrink: 0;
+  }
+
+  .lbtn.active { background: var(--ocean); color: #fff; border-color: var(--ocean); }
+
+  .mode-btns { display: flex; flex-wrap: wrap; gap: 4px; }
+  .mbtn {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--light-bg);
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    white-space: nowrap;
+    transition: all 0.12s;
+  }
+  .mbtn:hover { border-color: var(--ocean); color: var(--ocean); }
+
+  .mode-info {
+    display: none;
+    background: #f0f4ff;
+    border: 1px solid #d0d8f0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text);
+    margin-top: 8px;
+  }
+  .mode-info.visible { display: block; }
+  .mode-info strong { font-weight: 600; color: var(--navy); display: block; margin-bottom: 4px; }
+  .mbtn.active-introduced { background: #EEF7FB; color: #185FA5; border-color: #BFE3EE; }
+  .mbtn.active-practicing { background: #FEFAE8; color: #9A6600; border-color: #F4DF83; }
+  .mbtn.active-proficient  { background: #F5EFF8; color: #6B3FA0; border-color: #DAC2E0; }
+
+  .note-input {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+    padding: 4px 6px;
+    transition: border-color 0.12s;
+    resize: none;
+    min-height: 40px;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+
+  .note-input:focus { outline: none; border-color: var(--ocean); background: #fff; }
+
+  .add-row-btn {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ocean);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 2px 0;
+    font-family: 'Poppins', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .add-row-btn:hover { color: var(--navy); }
+
+  /* ProCare output */
+  .procare-box {
+    background: #f9fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-family: 'Courier New', monospace;
+    min-height: 80px;
+    margin-top: 0.75rem;
+  }
+
+  .copy-btn {
+    width: 100%;
+    padding: 11px;
+    background: var(--ocean);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 0.75rem;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 0.02em;
+    transition: background 0.15s;
+  }
+
+  .copy-btn:hover { background: #3b4f96; }
+  .copy-btn.copied { background: #2E6B12; }
+
+  .clear-btn {
+    width: 100%;
+    padding: 9px;
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.15s;
+  }
+
+  .clear-btn:hover { border-color: #F37552; color: #F37552; }
+
+  .hint {
+    font-size: 12px;
+    color: var(--subtle);
+    margin-top: 0.35rem;
+  }
+
+  /* accent bar at top */
+  .accent-bar {
+    height: 4px;
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(90deg, var(--ocean) 0%, var(--poppy) 50%, var(--sunray) 100%);
+    margin-bottom: 0;
+  }
+
+  .card.accented { border-radius: 0 0 14px 14px; margin-bottom: 1rem; }
+
+  @media (max-width: 767px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .ratings-grid { grid-template-columns: 1fr; }
+    .field-row { grid-template-columns: 1fr; }
+    .field-row label { padding-top: 0; }
+    .header-badge { display: none; }
+    .card { padding: 1rem; }
+    body { padding: 0.75rem 0.5rem 3rem; }
+  }
+
+  @media (max-width: 600px) {
+    .subj-table thead { display: none; }
+    .subj-table tr {
+      display: block;
+      background: var(--light-bg);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .subj-table tr:last-child { margin-bottom: 0; }
+    .subj-table td {
+      display: block;
+      border: none;
+      padding: 4px 0;
+    }
+    .subj-table td::before {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--subtle);
+      margin-bottom: 4px;
+    }
+    .subj-table td:nth-child(1)::before { content: 'Subject / concept'; }
+    .subj-table td:nth-child(2)::before { content: 'Mastery (1-5)'; }
+    .subj-table td:nth-child(3)::before { content: 'Mode'; }
+    .subj-table td:nth-child(4)::before { content: 'Notes'; }
+    .subj-input, .note-input {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 10px;
+      width: 100%;
+    }
+    .lbtn { width: 32px; height: 32px; font-size: 13px; }
+    .mbtn { font-size: 12px; padding: 5px 10px; }
+    .add-row-btn { font-size: 13px; padding: 10px 0 0; }
+    .star-btn { width: 36px; height: 36px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="card accented" style="border-radius:0 0 14px 14px; padding-top:1.5rem; padding-bottom:1rem;">
+    <div class="header">
+      <div class="logo-mark">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="10" fill="white" fill-opacity="0.2"/>
+          <path d="M8 19 Q14 8 20 19" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <circle cx="14" cy="10" r="2.5" fill="white"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <h1>Miraculous Minds</h1>
+        <p>Session Log &mdash; Tutoring Record</p>
+      </div>
+      <span class="header-badge">Internal Use</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Session ratings</div>
+    <div class="ratings-grid">
+      <div class="rating-block">
+        <label>Focus</label>
+        <div class="rating-wrap">
+          <div class="star-group" id="focus-stars"></div>
+          <span class="rating-desc" id="focus-label"></span>
+        </div>
+      </div>
+      <div class="rating-block">
+        <label>Disposition</label>
+        <div class="rating-wrap">
+          <div class="star-group" id="disposition-stars"></div>
+          <span class="rating-desc" id="disposition-label"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Concepts &amp; mastery</div>
+    <table class="subj-table">
+      <thead>
+        <tr>
+          <th style="width:25%">Subject / concept</th>
+          <th style="width:30%">Mastery (1-5)</th>
+          <th style="width:25%">Mode</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="subject-tbody"></tbody>
+    </table>
+    <button class="add-row-btn" onclick="addSubjectRow()">&#43; add subject</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Session notes</div>
+    <div class="field-row">
+      <label>Grades <span style="font-weight:400;color:var(--subtle)">(optional)</span></label>
+      <textarea id="grades" placeholder="e.g. Math: A, ELA: B+..."></textarea>
+    </div>
+    <div class="field-row">
+      <label>Next steps</label>
+      <textarea id="nextSteps" placeholder="Plan for upcoming sessions..."></textarea>
+    </div>
+    <div class="field-row">
+      <label>Suggested resources</label>
+      <textarea id="resources" placeholder="Books, worksheets, apps, tools..."></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">ProCare summary</div>
+    <p class="hint">Auto-generated from your entries. Click copy, then paste directly into ProCare.</p>
+    <div class="procare-box" id="procare-out">Fill in the form above to generate your ProCare summary.</div>
+    <button class="copy-btn" id="copy-btn" onclick="copyProCare()">Copy to clipboard</button>
+    <button class="clear-btn" onclick="clearForm()">Clear form</button>
+  </div>
+
+</div>
+
+<script>
+var focusLabels = ['','Low focus','Below average','Moderate focus','Good focus','Excellent focus'];
+var dispositionLabels = ['','Resistant','Reluctant','Neutral','Engaged','Enthusiastic'];
+var rowCount = 0;
+
+function makeStars(containerId, labelId, labelArr) {
+  var c = document.getElementById(containerId);
+  for (var i = 1; i <= 5; i++) {
+    (function(val) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'star-btn';
+      b.textContent = val;
+      b.setAttribute('data-val', val);
+      b.onclick = function() {
+        var btns = c.querySelectorAll('.star-btn');
+        var current = 0;
+        for (var j = 0; j < btns.length; j++) {
+          if (btns[j].className.indexOf('active') !== -1) current = parseInt(btns[j].getAttribute('data-val'));
+        }
+        var newVal = (current === val) ? 0 : val;
+        for (var j = 0; j < btns.length; j++) {
+          if (parseInt(btns[j].getAttribute('data-val')) <= newVal) {
+            btns[j].className = 'star-btn active';
+          } else {
+            btns[j].className = 'star-btn';
+          }
+        }
+        document.getElementById(labelId).textContent = newVal ? labelArr[newVal] : '';
+        updateProCare();
+      };
+      c.appendChild(b);
+    })(i);
+  }
+}
+
+function getStarVal(containerId) {
+  var btns = document.getElementById(containerId).querySelectorAll('.star-btn.active');
+  return btns.length ? btns.length : null;
+}
+
+makeStars('focus-stars', 'focus-label', focusLabels);
+makeStars('disposition-stars', 'disposition-label', dispositionLabels);
+
+function modeForVal(val) {
+  if (!val) return { label: '', cls: '' };
+  var n = parseInt(val, 10);
+  if (n === 1) return { label: 'Introduced', cls: 'introduced' };
+  if (n === 2) return { label: 'Practicing', cls: 'practicing' };
+  if (n === 3) return { label: 'Proficient', cls: 'proficient' };
+  if (n === 4) return { label: 'Practicing', cls: 'practicing' };
+  return { label: 'Mastered', cls: 'mastered' };
+}
+
+var modeInfoText = {
+  'introduced': '<strong>Introduced — Rating Guide</strong>1 — The student has been introduced to the topic, but is learning at a significantly slower pace and demonstrates little to no initial understanding.<br><br>5 — The student has been introduced to the topic and has picked up the concepts extremely quickly.',
+  'practicing': '<strong>Practicing — Rating Guide</strong>1 — The student continues to demonstrate lack of understanding despite repeated practice.<br><br>5 — The student demonstrates good understanding as they practice, with little to no errors in their work or guidance needed.',
+  'proficient': '<strong>Proficient — Rating Guide</strong>1 — The student is more familiar with the content, but some mistakes still suggest they have not fully mastered the concept yet.<br><br>5 — The student is highly competent with the material and demonstrates strong understanding of the content.'
+};
+
+function handleModeClick() {
+  var rowId = this.getAttribute('data-rowid');
+  var mode = this.getAttribute('data-mode');
+  var modeDiv = document.getElementById('mode-' + rowId);
+  var infoPanel = document.getElementById('info-' + rowId);
+  var btns = modeDiv.querySelectorAll('.mbtn');
+  var isActive = this.className.indexOf('active') !== -1;
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].className = 'mbtn';
+  }
+  if (!isActive) {
+    this.className = 'mbtn active-' + mode;
+    if (infoPanel && modeInfoText[mode]) {
+      infoPanel.innerHTML = modeInfoText[mode];
+      infoPanel.className = 'mode-info visible';
+    }
+  } else {
+    if (infoPanel) infoPanel.className = 'mode-info';
+  }
+  updateProCare();
+}
+
+function handleLikertClick() {
+  var rowId = this.getAttribute('data-rowid');
+  var val = parseInt(this.getAttribute('data-val'), 10);
+  var cell = document.getElementById('lk-' + rowId);
+  var allBtns = cell.querySelectorAll('.lbtn');
+  var current = 0;
+  for (var k = 0; k < allBtns.length; k++) {
+    if (allBtns[k].className.indexOf('active') !== -1) current = parseInt(allBtns[k].getAttribute('data-val'), 10);
+  }
+  var newVal = (current === val) ? 0 : val;
+  for (var k = 0; k < allBtns.length; k++) {
+    var btnVal = parseInt(allBtns[k].getAttribute('data-val'), 10);
+    allBtns[k].className = btnVal <= newVal ? 'lbtn active' : 'lbtn';
+  }
+  updateProCare();
+}
+
+function addSubjectRow() {
+  var tbody = document.getElementById('subject-tbody');
+  var id = rowCount++;
+  var tr = document.createElement('tr');
+  tr.setAttribute('data-rowid', id);
+
+  var td1 = document.createElement('td');
+  var inp = document.createElement('input');
+  inp.type = 'text';
+  inp.className = 'subj-input';
+  inp.placeholder = 'e.g. Multiplication';
+  inp.setAttribute('data-field', 'subj');
+  inp.oninput = function() { updateProCare(); };
+  td1.appendChild(inp);
+
+  var td2 = document.createElement('td');
+  var lkCell = document.createElement('div');
+  lkCell.className = 'likert-cell';
+  lkCell.id = 'lk-' + id;
+  td2.appendChild(lkCell);
+
+  var td3 = document.createElement('td');
+  var modeDiv = document.createElement('div');
+  modeDiv.className = 'mode-btns';
+  modeDiv.id = 'mode-' + id;
+  var modeOptions = ['Introduced','Practicing','Proficient'];
+  for (var m = 0; m < modeOptions.length; m++) {
+    var mb = document.createElement('button');
+    mb.type = 'button';
+    mb.className = 'mbtn';
+    mb.textContent = modeOptions[m];
+    mb.setAttribute('data-mode', modeOptions[m].toLowerCase());
+    mb.setAttribute('data-rowid', String(id));
+    mb.onclick = handleModeClick;
+    modeDiv.appendChild(mb);
+  }
+  td3.appendChild(modeDiv);
+  var infoPanel = document.createElement('div');
+  infoPanel.className = 'mode-info';
+  infoPanel.id = 'info-' + id;
+  td3.appendChild(infoPanel);
+
+  var td4 = document.createElement('td');
+  var noteInp = document.createElement('textarea');
+  noteInp.className = 'note-input';
+  noteInp.placeholder = 'Optional note...';
+  noteInp.setAttribute('data-field', 'note');
+  noteInp.rows = 2;
+  noteInp.style.overflow = 'hidden';
+  noteInp.oninput = function() {
+    this.style.height = 'auto';
+    this.style.height = this.scrollHeight + 'px';
+    updateProCare();
+  };
+  td4.appendChild(noteInp);
+
+  tr.appendChild(td1);
+  tr.appendChild(td2);
+  tr.appendChild(td3);
+  tr.appendChild(td4);
+  tbody.appendChild(tr);
+
+  for (var i = 1; i <= 5; i++) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lbtn';
+    b.textContent = i;
+    b.setAttribute('data-val', String(i));
+    b.setAttribute('data-rowid', String(id));
+    b.onclick = handleLikertClick;
+    lkCell.appendChild(b);
+  }
+}
+
+for (var r = 0; r < 4; r++) { addSubjectRow(); }
+
+function getSubjectRows() {
+  var rows = [];
+  var trs = document.getElementById('subject-tbody').querySelectorAll('tr');
+  for (var i = 0; i < trs.length; i++) {
+    var tr = trs[i];
+    var subj = tr.querySelector('[data-field="subj"]').value.trim();
+    var note = tr.querySelector('[data-field="note"]').value.trim();
+    var active = tr.querySelectorAll('.lbtn.active');
+    var val = active.length ? active.length : null;
+    var modeBtn = tr.querySelector('.mbtn[class*="active-"]');
+    var mode = modeBtn ? modeBtn.getAttribute('data-mode') : '';
+    if (mode) mode = mode.charAt(0).toUpperCase() + mode.slice(1);
+    rows.push({ subj: subj, val: val, mode: mode, note: note });
+  }
+  return rows;
+}
+
+function gv(id) {
+  var el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function updateProCare() {
+  var focus    = getStarVal('focus-stars');
+  var disp     = getStarVal('disposition-stars');
+  var allRows  = getSubjectRows();
+  var rows     = [];
+  for (var i = 0; i < allRows.length; i++) {
+    if (allRows[i].subj || allRows[i].val) rows.push(allRows[i]);
+  }
+  var grades    = gv('grades');
+  var next      = gv('nextSteps');
+  var resources = gv('resources');
+
+  var out = '';
+  if (focus) out += 'Focus: ' + focus + '/5\n';
+  if (disp) out += 'Disposition: ' + disp + '/5\n';
+
+  if (rows.length) {
+    out += '\nCONCEPTS COVERED\n';
+    for (var j = 0; j < rows.length; j++) {
+      var rw = rows[j];
+      var rating = rw.val ? rw.val + '/5' : '--';
+      var mode   = rw.mode ? ', ' + rw.mode : '';
+      var note   = rw.note ? ' - ' + rw.note : '';
+      out += (rw.subj || 'Untitled') + ' (' + rating + ' Mastery' + mode + ')\n';
+      if (rw.note) { var noteLines = rw.note.split('\n'); for (var nl = 0; nl < noteLines.length; nl++) { if (noteLines[nl].trim()) out += '     ' + noteLines[nl].trim() + '\n'; } }
+      if (j < rows.length - 1) out += '\n';
+    }
+  }
+
+  if (grades)    out += '\nGRADES\n' + grades + '\n\n';
+  if (next)      out += '\nNEXT STEPS\n' + next + '\n';
+  if (resources) out += '\nSUGGESTED RESOURCES\n' + resources + '\n';
+
+  document.getElementById('procare-out').textContent = out;
+}
+
+var watchIds = ['grades','nextSteps','resources'];
+for (var w = 0; w < watchIds.length; w++) {
+  (function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('input', function() { updateProCare(); });
+  })(watchIds[w]);
+}
+
+function copyProCare() {
+  var text = document.getElementById('procare-out').textContent;
+  var btn = document.getElementById('copy-btn');
+
+  function showCopied() {
+    btn.textContent = 'Copied!';
+    btn.className = 'copy-btn copied';
+    setTimeout(function() {
+      btn.textContent = 'Copy to clipboard';
+      btn.className = 'copy-btn';
+    }, 2200);
+  }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showCopied, function() { fallbackCopy(text, showCopied); });
+  } else {
+    fallbackCopy(text, showCopied);
+  }
+}
+
+function fallbackCopy(text, cb) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  ta.style.top = '0';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand('copy'); cb(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+
+function clearForm() {
+  if (!confirm('Clear all fields and start a new log?')) return;
+  var ids = ['grades','nextSteps','resources'];
+  for (var i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) el.value = '';
+  }
+  var starGroups = ['focus-stars','disposition-stars'];
+  for (var s = 0; s < starGroups.length; s++) {
+    var btns = document.getElementById(starGroups[s]).querySelectorAll('.star-btn');
+    for (var b = 0; b < btns.length; b++) btns[b].className = 'star-btn';
+  }
+  document.getElementById('focus-label').textContent = '';
+  document.getElementById('disposition-label').textContent = '';
+  document.getElementById('subject-tbody').innerHTML = '';
+  rowCount = 0;
+  for (var nr = 0; nr < 4; nr++) addSubjectRow();
+  document.getElementById('procare-out').textContent = 'Fill in the form above to generate your ProCare summary.';
+}
+</script>
+</body>
+</html>
