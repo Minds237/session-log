@@ -249,6 +249,10 @@
     font-family: 'Poppins', sans-serif;
     padding: 2px 2px 4px;
     transition: border-color 0.12s;
+    resize: none;
+    overflow: hidden;
+    min-height: 24px;
+    line-height: 1.5;
   }
 
   .subj-input:focus { outline: none; border-bottom-color: var(--ocean); }
@@ -651,12 +655,18 @@ function addSubjectRow() {
   tr.setAttribute('data-rowid', id);
 
   var td1 = document.createElement('td');
-  var inp = document.createElement('input');
-  inp.type = 'text';
+  var inp = document.createElement('textarea');
   inp.className = 'subj-input';
   inp.placeholder = 'e.g. Multiplication';
   inp.setAttribute('data-field', 'subj');
-  inp.oninput = function() { updateProCare(); };
+  inp.rows = 1;
+  inp.style.overflow = 'hidden';
+  inp.style.resize = 'none';
+  inp.oninput = function() {
+    this.style.height = 'auto';
+    this.style.height = this.scrollHeight + 'px';
+    updateProCare();
+  };
   td1.appendChild(inp);
 
   var td2 = document.createElement('td');
@@ -784,6 +794,21 @@ for (var w = 0; w < watchIds.length; w++) {
     var el = document.getElementById(id);
     if (el) el.addEventListener('input', function() { updateProCare(); });
   })(watchIds[w]);
+}
+
+var autoExpandIds = ['grades','nextSteps','resources'];
+for (var ae = 0; ae < autoExpandIds.length; ae++) {
+  (function(id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.style.overflow = 'hidden';
+      el.style.resize = 'none';
+      el.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = this.scrollHeight + 'px';
+      });
+    }
+  })(autoExpandIds[ae]);
 }
 
 function copyProCare() {
